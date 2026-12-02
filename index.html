@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <title>Checkpoint — Videojuegos populares</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10120f;
+      --panel: #191c18;
+      --panel-soft: #20241f;
+      --text: #f3f4ef;
+      --muted: #a7ada2;
+      --accent: #c8f169;
+      --line: #30362e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 4%, #29351e 0, transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgb(16 18 15 / 82%);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #14180d;
+    }
+
+    .nav-note { color: var(--muted); font-size: .9rem; }
+    .admin-link { color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .account-actions { display: flex; align-items: center; gap: 12px; }
+    .session-note { color: var(--muted); font-size: .82rem; }
+    .account-button, .logout-button, .back-button, .purchase-button, .review-submit {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .account-button.primary { border-color: var(--accent); background: var(--accent); color: #14180d; font-weight: 750; }
+
+    main { padding: 64px 0 80px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      align-items: end;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .intro {
+      max-width: 590px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-aside {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(140deg, #242b1d, #191c18 68%);
+    }
+
+    .hero-aside strong { display: block; font-size: 1.1rem; }
+    .hero-aside p { margin: 7px 0 0; color: var(--muted); font-size: .9rem; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 34px 0 20px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter:hover, .filter[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: #252d1c;
+      color: var(--accent);
+    }
+
+    .search {
+      width: min(270px, 100%);
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .search:focus { border-color: var(--accent); }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 18px;
+    }
+
+    h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.03em; }
+    .count { color: var(--muted); font-size: .9rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: #68794a; outline: none; }
+
+    .art {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      font-size: 3.6rem;
+    }
+
+    .art::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgb(0 0 0 / 24%));
+    }
+
+    .art span { filter: drop-shadow(0 8px 12px rgb(0 0 0 / 28%)); }
+    .art.minecraft { background: linear-gradient(135deg, #6ea44d, #284b38); }
+    .art.fortnite { background: linear-gradient(135deg, #6c4ac9, #cd75b6); }
+    .art.gta { background: linear-gradient(135deg, #ef9b3d, #67413c); }
+    .art.roblox { background: linear-gradient(135deg, #dc554f, #812b3c); }
+    .art.valorant { background: linear-gradient(135deg, #c54451, #34202d); }
+    .art.league { background: linear-gradient(135deg, #327f8b, #193746); }
+    .art.elden { background: linear-gradient(135deg, #a58c49, #44392a); }
+    .art.stardew { background: linear-gradient(135deg, #70b76a, #3e7180); }
+    .art.aventura { background: linear-gradient(135deg, #6ea44d, #284b38); }
+    .art.accion { background: linear-gradient(135deg, #c54451, #34202d); }
+    .art.estrategia { background: linear-gradient(135deg, #327f8b, #193746); }
+    .art.simulacion { background: linear-gradient(135deg, #70b76a, #3e7180); }
+
+    .card-body { padding: 16px; }
+    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .card h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.025em; }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--panel-soft);
+      color: var(--accent);
+      font-size: .7rem;
+      white-space: nowrap;
+    }
+
+    .card p { min-height: 48px; margin: 10px 0 14px; color: var(--muted); font-size: .88rem; }
+    .platform { color: #d3d8cd; font-size: .78rem; }
+
+    .empty {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 30px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .detail { margin: 0 0 42px; }
+    .back-button { margin-bottom: 18px; color: var(--accent); }
+    .detail-panel, .reviews-panel {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+    .detail-layout { display: grid; grid-template-columns: minmax(180px, .7fr) 1.3fr; gap: 24px; }
+    .detail-art { min-height: 240px; display: grid; place-items: center; border-radius: 14px; font-size: 5rem; }
+    .detail-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .detail-title-row h2 { font-size: 2rem; }
+    .detail-description { color: var(--muted); }
+    .detail-price { display: block; margin: 18px 0 10px; font-size: 1.35rem; }
+    .game-video { margin-top: 20px; }
+    .game-video h3 { margin: 0 0 10px; font-size: 1.1rem; }
+    .game-video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #080908; }
+    .game-video-link { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .game-video-link a { color: var(--accent); font-weight: 700; }
+    .purchase-button, .review-submit { border-color: var(--accent); background: var(--accent); color: #14180d; font-weight: 750; }
+    .purchase-status, .review-note { min-height: 24px; color: var(--muted); }
+    .detail-login { margin: 12px 0 0; color: var(--muted); }
+    .detail-login a { color: var(--accent); font-weight: 700; }
+    .reviews-panel { margin-top: 18px; }
+    .reviews-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .review-list { display: grid; gap: 10px; margin: 18px 0; }
+    .review-item { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-soft); }
+    .review-item p { margin: 8px 0 0; overflow-wrap: anywhere; }
+    .review-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .85rem; }
+    .review-stars { color: var(--accent); }
+    .review-form { display: grid; gap: 10px; max-width: 600px; }
+    .review-form label { display: grid; gap: 6px; color: var(--muted); }
+    .review-form select, .review-form textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: #111410; color: var(--text);
+    }
+    .review-form textarea { min-height: 90px; resize: vertical; }
+    .review-form [hidden] { display: none; }
+    .checkout {
+      width: min(520px, calc(100% - 28px));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 0;
+      background: var(--panel);
+      color: var(--text);
+    }
+    .checkout::backdrop { background: rgb(5 7 4 / 78%); backdrop-filter: blur(5px); }
+    .checkout-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .checkout-header h2 { font-size: 1.25rem; }
+    .checkout-close { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.3rem; }
+    .checkout-body { display: grid; gap: 16px; padding: 20px; }
+    .checkout-summary { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; background: var(--panel-soft); }
+    .checkout-summary-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 10px; background: #303a24; font-size: 1.7rem; }
+    .checkout-summary strong { display: block; }
+    .checkout-total { margin-left: auto; color: var(--accent); font-size: 1.15rem; }
+    .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .payment-method { padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: #111410; color: var(--text); cursor: pointer; }
+    .payment-method[aria-pressed="true"] { border-color: var(--accent); background: #252d1c; color: var(--accent); }
+    .checkout-card-fields { display: grid; grid-template-columns: 1.4fr .6fr; gap: 10px; }
+    .checkout-card-fields.checkout-card-full { grid-template-columns: 1fr 1fr; }
+    .checkout-card-name { grid-column: 1 / -1; }
+    .checkout-card-fields label { display: grid; gap: 6px; color: var(--muted); font-size: .86rem; }
+    .checkout-card-fields input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #111410; color: var(--text); }
+    .checkout-confirm { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: #14180d; font-weight: 800; cursor: pointer; }
+    .checkout-confirm:disabled { opacity: .65; cursor: wait; }
+    .checkout-note { min-height: 20px; margin: 0; color: var(--muted); font-size: .85rem; }
+    .auth-dialog { width: min(440px, calc(100% - 28px)); }
+    .auth-form { gap: 12px; }
+    .auth-form label { display: grid; gap: 6px; color: var(--muted); font-size: .9rem; }
+    .auth-form input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #111410; color: var(--text); }
+    .auth-form input:focus { border-color: var(--accent); outline: none; }
+    .auth-switch { margin: 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .auth-switch button { padding: 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-weight: 700; }
+    [hidden] { display: none !important; }
+
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr; }
+      .hero-aside { max-width: 420px; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      main { padding-top: 44px; }
+      .nav-note { display: none; }
+      .account-actions { gap: 7px; }
+      .session-note { display: none; }
+      .toolbar { align-items: stretch; flex-direction: column-reverse; }
+      .search { width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+      .art { min-height: 175px; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .detail-art { min-height: 180px; }
+      .detail-panel, .reviews-panel { padding: 18px; }
+      .payment-methods { grid-template-columns: 1fr; }
+      .checkout-card-fields { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Checkpoint, inicio">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span>checkpoint</span>
+      </a>
+      <span class="nav-note">Tu próxima aventura empieza aquí</span>
+      <div class="account-actions">
+        <span class="session-note" id="session-note"></span>
+        <button class="account-button" id="auth-login-open" type="button">Iniciar sesión</button>
+        <button class="account-button primary" id="auth-register-open" type="button">Crear cuenta</button>
+        <a class="admin-link" id="admin-link" href="/admin" hidden>Panel</a>
+        <button class="logout-button" id="logout-button" type="button" hidden>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Selección gamer</p>
+        <h1 id="page-title">Juegos que<br><span>no te puedes perder.</span></h1>
+        <p class="intro">Una selección de mundos, partidas y aventuras que siguen conquistando a jugadores de todo el mundo.</p>
+      </div>
+      <aside class="hero-aside">
+        <strong>¿Qué vas a jugar hoy?</strong>
+        <p>Explora por género o busca tu próximo favorito.</p>
+      </aside>
+    </section>
+
+    <section class="detail" id="game-detail" aria-labelledby="detail-title" hidden>
+      <button class="back-button" id="back-button" type="button">← Volver a los juegos</button>
+      <div class="detail-panel">
+        <div class="detail-layout">
+          <div class="detail-art" id="detail-art" aria-hidden="true"></div>
+          <div>
+            <div class="detail-title-row">
+              <h2 id="detail-title"></h2>
+              <span class="tag" id="detail-genre"></span>
+            </div>
+            <p class="detail-description" id="detail-description"></p>
+            <p class="platform" id="detail-platform"></p>
+            <strong class="detail-price" id="detail-price"></strong>
+            <button class="purchase-button" id="purchase-button" type="button">Comprar</button>
+            <p class="purchase-status" id="purchase-status" role="status" aria-live="polite"></p>
+            <p class="detail-login" id="detail-login">
+              Inicia sesión o crea una cuenta para comprar y dejar reseñas.
+              <button class="account-button" id="detail-auth-open" type="button">Iniciar sesión</button>
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="game-video" id="game-video" aria-label="Video relacionado" hidden>
+        <h3>Video relacionado</h3>
+        <iframe
+          class="game-video-frame"
+          id="game-video-frame"
+          title="Video relacionado con el juego"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+        <p class="game-video-link">¿No se reproduce?
+          <a id="game-video-link" href="#" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+        </p>
+      </section>
+      <section class="reviews-panel" aria-labelledby="reviews-title">
+        <div class="reviews-heading">
+          <h2 id="reviews-title">Reseñas</h2>
+          <span class="count" id="reviews-count"></span>
+        </div>
+        <div class="review-list" id="review-list" aria-live="polite"></div>
+        <form class="review-form" id="review-form" hidden>
+          <h3>Deja tu reseña</h3>
+          <label for="review-rating">Calificación</label>
+          <select id="review-rating" name="rating" required>
+            <option value="5">5 — Excelente</option>
+            <option value="4">4 — Muy bueno</option>
+            <option value="3">3 — Bueno</option>
+            <option value="2">2 — Regular</option>
+            <option value="1">1 — No me gustó</option>
+          </select>
+          <label for="review-comment">Tu opinión</label>
+          <textarea id="review-comment" name="comment" maxlength="1000" required></textarea>
+          <button class="review-submit" type="submit">Publicar reseña</button>
+          <p class="review-note" id="review-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section id="catalog-section" aria-labelledby="games-title">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar por género">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter" type="button" data-filter="aventura" aria-pressed="false">Aventura</button>
+          <button class="filter" type="button" data-filter="accion" aria-pressed="false">Acción</button>
+          <button class="filter" type="button" data-filter="estrategia" aria-pressed="false">Estrategia</button>
+          <button class="filter" type="button" data-filter="simulacion" aria-pressed="false">Simulación</button>
+        </div>
+        <label>
+          <span class="sr-only" hidden>Buscar videojuegos</span>
+          <input class="search" id="search" type="search" placeholder="Buscar un juego..." autocomplete="off">
+        </label>
+      </div>
+
+      <div class="section-heading">
+        <h2 id="games-title">Populares ahora</h2>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+
+      <div class="grid" id="games">
+        <p class="empty" id="empty" style="display: block">Cargando juegos...</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="checkout" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="checkout-header">
+      <h2 id="checkout-title">Confirmar compra</h2>
+      <button class="checkout-close" id="checkout-close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <form class="checkout-body" id="checkout-form">
+      <div class="checkout-summary">
+        <span class="checkout-summary-icon" id="checkout-icon" aria-hidden="true"></span>
+        <strong id="checkout-game"></strong>
+        <strong class="checkout-total" id="checkout-total"></strong>
+      </div>
+      <div class="payment-methods" role="group" aria-label="Método de pago">
+        <button class="payment-method" type="button" data-method="Tarjeta" aria-pressed="true">Tarjeta</button>
+        <button class="payment-method" type="button" data-method="PayPal" aria-pressed="false">PayPal</button>
+        <button class="payment-method" type="button" data-method="Efectivo" aria-pressed="false">Efectivo</button>
+      </div>
+      <div class="checkout-card-fields checkout-card-full" id="checkout-card-fields">
+        <label class="checkout-card-name">Nombre del titular
+          <input id="checkout-card-name" autocomplete="cc-name" maxlength="80" placeholder="JUAN PEREZ">
+        </label>
+        <label>Número de tarjeta
+          <input id="checkout-card" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="4242 4242 4242 4242">
+        </label>
+        <label>Vencimiento
+          <input id="checkout-expiry" inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="MM/AA">
+        </label>
+        <label>CVV
+          <input id="checkout-cvv" inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="123">
+        </label>
+      </div>
+      <button class="checkout-confirm" id="checkout-confirm" type="submit">Pagar ahora</button>
+      <p class="checkout-note" id="checkout-note">Demostración segura: no se realizará ni almacenará ningún cobro real.</p>
+    </form>
+  </dialog>
+
+  <dialog class="checkout auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="checkout-header">
+      <h2 id="auth-title">Iniciar sesión</h2>
+      <button class="checkout-close" id="auth-close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <form class="checkout-body auth-form" id="auth-form">
+      <label for="auth-username">Nombre de usuario
+        <input id="auth-username" name="username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_.-]{3,30}" required>
+      </label>
+      <label for="auth-password">Contraseña
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+      </label>
+      <label for="auth-password-confirm" id="auth-confirm-label" hidden>Confirma tu contraseña
+        <input id="auth-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="128">
+      </label>
+      <button class="checkout-confirm" id="auth-submit" type="submit">Iniciar sesión</button>
+      <p class="checkout-note" id="auth-status" role="status" aria-live="polite"></p>
+      <p class="auth-switch"><span id="auth-switch-prompt">¿Aún no tienes cuenta?</span>
+        <button id="auth-switch" type="button">Crear cuenta</button>
+      </p>
+    </form>
+  </dialog>
+
+  <footer>
+    <div class="wrap">Checkpoint · Una selección para descubrir tu próximo juego favorito.</div>
+  </footer>
+
+  <script>
+    const gamesContainer = document.querySelector("#games");
+    const catalogSection = document.querySelector("#catalog-section");
+    const detailSection = document.querySelector("#game-detail");
+    const filters = [...document.querySelectorAll(".filter")];
+    const search = document.querySelector("#search");
+    const count = document.querySelector("#count");
+    const empty = document.querySelector("#empty");
+    const sessionNote = document.querySelector("#session-note");
+    const loginOpenButton = document.querySelector("#auth-login-open");
+    const registerOpenButton = document.querySelector("#auth-register-open");
+    const adminLink = document.querySelector("#admin-link");
+    const logoutButton = document.querySelector("#logout-button");
+    const detailLogin = document.querySelector("#detail-login");
+    const detailAuthOpenButton = document.querySelector("#detail-auth-open");
+    const authDialog = document.querySelector("#auth-dialog");
+    const authForm = document.querySelector("#auth-form");
+    const authTitle = document.querySelector("#auth-title");
+    const authSubmit = document.querySelector("#auth-submit");
+    const authStatus = document.querySelector("#auth-status");
+    const authConfirmLabel = document.querySelector("#auth-confirm-label");
+    const authPassword = document.querySelector("#auth-password");
+    const authPasswordConfirm = document.querySelector("#auth-password-confirm");
+    const authSwitchPrompt = document.querySelector("#auth-switch-prompt");
+    const authSwitchButton = document.querySelector("#auth-switch");
+    const purchaseButton = document.querySelector("#purchase-button");
+    const purchaseStatus = document.querySelector("#purchase-status");
+    const reviewForm = document.querySelector("#review-form");
+    const reviewStatus = document.querySelector("#review-status");
+    const reviewList = document.querySelector("#review-list");
+    const gameVideo = document.querySelector("#game-video");
+    const gameVideoFrame = document.querySelector("#game-video-frame");
+    const gameVideoLink = document.querySelector("#game-video-link");
+    const checkoutDialog = document.querySelector("#checkout-dialog");
+    const checkoutForm = document.querySelector("#checkout-form");
+    const checkoutConfirm = document.querySelector("#checkout-confirm");
+    const checkoutNote = document.querySelector("#checkout-note");
+    const checkoutCardFields = document.querySelector("#checkout-card-fields");
+    let selectedPaymentMethod = "Tarjeta";
+    let cards = [];
+    let activeFilter = "all";
+    let csrfToken = "";
+    let currentUser = null;
+    let currentGame = null;
+    let authMode = "login";
+
+    function normalize(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+    }
+
+    function formatPrice(priceCents) {
+      return new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+      }).format(priceCents / 100);
+    }
+
+    function safeVideoUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.origin === "https://www.youtube-nocookie.com" &&
+          /^\/embed\/[A-Za-z0-9_-]{11}$/.test(url.pathname)
+          ? url.href
+          : "";
+      } catch {
+        return "";
+      }
+    }
+
+    async function api(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (options.method && options.method !== "GET") {
+        headers.set("X-CSRF-Token", csrfToken);
+      }
+      if (options.body) headers.set("Content-Type", "application/json");
+      const response = await fetch(url, { ...options, headers });
+      const contentType = response.headers.get("content-type") || "";
+      const result = contentType.includes("application/json") ? await response.json() : {};
+      if (!response.ok) throw new Error(result.error || "No se pudo completar la solicitud.");
+      if (!contentType.includes("application/json")) {
+        throw new Error("El servidor devolvió una respuesta inesperada.");
+      }
+      return result;
+    }
+
+    function updateSessionControls() {
+      if (currentUser) {
+        const role = currentUser.role === "admin" ? "Administrador" : "Usuario";
+        sessionNote.textContent = `Sesión: ${currentUser.username} · ${role}`;
+        loginOpenButton.hidden = true;
+        registerOpenButton.hidden = true;
+        adminLink.hidden = currentUser.role !== "admin";
+        logoutButton.hidden = false;
+      } else {
+        sessionNote.textContent = "";
+        loginOpenButton.hidden = false;
+        registerOpenButton.hidden = false;
+        adminLink.hidden = true;
+        logoutButton.hidden = true;
+      }
+
+      const canUseStore = currentUser?.role === "user";
+      reviewForm.hidden = !canUseStore;
+      purchaseButton.disabled = currentUser?.role === "admin";
+      detailLogin.hidden = canUseStore;
+      if (!canUseStore) {
+        const message = currentUser?.role === "admin"
+          ? "Para comprar o reseñar, cierra sesión y entra con una cuenta de usuario. "
+          : "Inicia sesión o crea una cuenta para comprar y dejar reseñas. ";
+        detailLogin.firstChild.textContent = message;
+        detailAuthOpenButton.hidden = currentUser?.role === "admin";
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const registering = mode === "register";
+      authTitle.textContent = registering ? "Crear cuenta" : "Iniciar sesión";
+      authSubmit.textContent = registering ? "Crear cuenta" : "Iniciar sesión";
+      authConfirmLabel.hidden = !registering;
+      authPasswordConfirm.required = registering;
+      authPassword.autocomplete = registering ? "new-password" : "current-password";
+      authSwitchPrompt.textContent = registering ? "¿Ya tienes una cuenta?" : "¿Aún no tienes cuenta?";
+      authSwitchButton.textContent = registering ? "Iniciar sesión" : "Crear cuenta";
+      authStatus.textContent = "";
+    }
+
+    function openAuthDialog(mode = "login") {
+      setAuthMode(mode);
+      authForm.reset();
+      authDialog.showModal();
+      document.querySelector("#auth-username").focus();
+    }
+
+    async function loadSession() {
+      const sessionInfo = await api("/api/session");
+      csrfToken = sessionInfo.csrfToken;
+      currentUser = sessionInfo.user;
+      updateSessionControls();
+    }
+
+    function createGameCard(game) {
+      const card = document.createElement("article");
+      const category = normalize(game.genre);
+      card.className = "card";
+      card.dataset.category = category;
+      card.dataset.title = normalize(`${game.title} ${game.description} ${game.genre} ${game.platform}`);
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Ver detalles de ${game.title}`);
+      card.addEventListener("click", () => openGame(game));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openGame(game);
+        }
+      });
+
+      const art = document.createElement("div");
+      art.className = `art ${category}`;
+      art.setAttribute("aria-hidden", "true");
+      const icon = document.createElement("span");
+      icon.textContent = game.icon;
+      art.append(icon);
+      card.append(art);
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+      const top = document.createElement("div");
+      top.className = "card-top";
+      const title = document.createElement("h3");
+      title.textContent = game.title;
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = game.genre;
+      top.append(title, tag);
+      body.append(top);
+
+      const description = document.createElement("p");
+      description.textContent = game.description;
+      const platform = document.createElement("span");
+      platform.className = "platform";
+      platform.textContent = game.platform;
+      body.append(description, platform);
+      card.append(body);
+      return card;
+    }
+
+    async function openGame(game) {
+      try {
+        game = await api(`/api/games/${game.id}`);
+      } catch (error) {
+        purchaseStatus.textContent = error.message;
+      }
+      currentGame = game;
+      document.querySelector("#detail-art").className = `detail-art art ${normalize(game.genre)}`;
+      document.querySelector("#detail-art").textContent = game.icon;
+      document.querySelector("#detail-title").textContent = game.title;
+      document.querySelector("#detail-genre").textContent = game.genre;
+      document.querySelector("#detail-description").textContent = game.description;
+      document.querySelector("#detail-platform").textContent = game.platform;
+      document.querySelector("#detail-price").textContent = formatPrice(game.priceCents);
+      const videoUrl = safeVideoUrl(game.videoUrl || "");
+      gameVideo.hidden = !videoUrl;
+      gameVideoFrame.src = videoUrl;
+      gameVideoFrame.title = `Video relacionado con ${game.title}`;
+      gameVideoLink.href = videoUrl
+        ? `https://www.youtube.com/watch?v=${encodeURIComponent(new URL(videoUrl).pathname.split("/").pop())}`
+        : "#";
+      purchaseStatus.textContent = "";
+      reviewStatus.textContent = "";
+      catalogSection.hidden = true;
+      detailSection.hidden = false;
+      history.replaceState(null, "", `/?game=${encodeURIComponent(game.id)}`);
+      await loadReviews(game.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviews(reviews) {
+      reviewList.replaceChildren();
+      if (reviews.length === 0) {
+        const emptyReview = document.createElement("p");
+        emptyReview.className = "count";
+        emptyReview.textContent = "Todavía no hay reseñas. ¡Sé la primera persona en opinar!";
+        reviewList.append(emptyReview);
+        document.querySelector("#reviews-count").textContent = "Sin calificaciones";
+        return;
+      }
+
+      const average = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length;
+      document.querySelector("#reviews-count").textContent =
+        `${average.toFixed(1)} / 5 · ${reviews.length} ${reviews.length === 1 ? "reseña" : "reseñas"}`;
+      for (const review of reviews) {
+        const item = document.createElement("article");
+        item.className = "review-item";
+        const meta = document.createElement("div");
+        meta.className = "review-meta";
+        const author = document.createElement("strong");
+        author.textContent = review.username;
+        const rating = document.createElement("span");
+        rating.className = "review-stars";
+        rating.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
+        meta.append(author, rating);
+        const comment = document.createElement("p");
+        comment.textContent = review.comment;
+        item.append(meta, comment);
+        reviewList.append(item);
+      }
+    }
+
+    async function loadReviews(gameId) {
+      reviewList.textContent = "Cargando reseñas...";
+      try {
+        renderReviews(await api(`/api/games/${gameId}/reviews`));
+      } catch (error) {
+        reviewList.textContent = error.message;
+      }
+    }
+
+    document.querySelector("#back-button").addEventListener("click", () => {
+      detailSection.hidden = true;
+      catalogSection.hidden = false;
+      history.replaceState(null, "", "/");
+      currentGame = null;
+    });
+
+    purchaseButton.addEventListener("click", async () => {
+      if (!currentUser || currentUser.role !== "user") {
+        purchaseStatus.textContent = "Inicia sesión con una cuenta de usuario para continuar.";
+        return;
+      }
+      try {
+        currentGame = await api(`/api/games/${currentGame.id}`);
+        document.querySelector("#detail-price").textContent = formatPrice(currentGame.priceCents);
+      } catch (error) {
+        purchaseStatus.textContent = error.message;
+        return;
+      }
+      document.querySelector("#checkout-icon").textContent = currentGame.icon;
+      document.querySelector("#checkout-game").textContent = currentGame.title;
+      document.querySelector("#checkout-total").textContent = formatPrice(currentGame.priceCents);
+      checkoutNote.textContent = "Demostración segura: no se realizará ni almacenará ningún cobro real.";
+      selectedPaymentMethod = "Tarjeta";
+      for (const method of document.querySelectorAll(".payment-method")) {
+        method.setAttribute("aria-pressed", String(method.dataset.method === "Tarjeta"));
+      }
+      checkoutCardFields.hidden = false;
+      checkoutDialog.showModal();
+    });
+
+    document.querySelector("#checkout-close").addEventListener("click", () => checkoutDialog.close());
+    checkoutDialog.addEventListener("click", (event) => {
+      if (event.target === checkoutDialog) checkoutDialog.close();
+    });
+
+    for (const methodButton of document.querySelectorAll(".payment-method")) {
+      methodButton.addEventListener("click", () => {
+        selectedPaymentMethod = methodButton.dataset.method;
+        for (const button of document.querySelectorAll(".payment-method")) {
+          button.setAttribute("aria-pressed", String(button === methodButton));
+        }
+        checkoutCardFields.hidden = selectedPaymentMethod !== "Tarjeta";
+      });
+    }
+
+    document.querySelector("#checkout-card").addEventListener("input", (event) => {
+      event.target.value = event.target.value
+        .replace(/\D/g, "")
+        .slice(0, 16)
+        .replace(/(.{4})/g, "$1 ")
+        .trim();
+    });
+    document.querySelector("#checkout-card-name").addEventListener("input", (event) => {
+      event.target.value = event.target.value.toUpperCase();
+    });
+    document.querySelector("#checkout-cvv").addEventListener("input", (event) => {
+      event.target.value = event.target.value.replace(/\D/g, "").slice(0, 4);
+    });
+    document.querySelector("#checkout-expiry").addEventListener("input", (event) => {
+      const digits = event.target.value.replace(/\D/g, "").slice(0, 4);
+      event.target.value = digits.length > 2
+        ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+        : digits;
+    });
+
+    checkoutForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (selectedPaymentMethod === "Tarjeta") {
+        const cardName = document.querySelector("#checkout-card-name").value.trim();
+        const card = document.querySelector("#checkout-card").value.replace(/\D/g, "");
+        const expiry = document.querySelector("#checkout-expiry").value.trim();
+        const cvv = document.querySelector("#checkout-cvv").value.replace(/\D/g, "");
+        if (cardName.length < 3 || card.length < 12 || !/^\d{2}\/\d{2}$/.test(expiry) || cvv.length < 3) {
+          checkoutNote.textContent = "Completa el nombre, número, vencimiento y CVV ficticios.";
+          return;
+        }
+      }
+
+      checkoutConfirm.disabled = true;
+      checkoutNote.textContent = "Validando y procesando el pago...";
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 650));
+        const result = await api(`/api/games/${currentGame.id}/purchase`, {
+          method: "POST",
+          body: JSON.stringify({ paymentMethod: selectedPaymentMethod }),
+        });
+        checkoutDialog.close();
+        checkoutForm.reset();
+        purchaseStatus.textContent =
+          `Compra completada · ${formatPrice(result.amountCents)} · ` +
+          `Recibo ${result.receiptId}`;
+      } catch (error) {
+        checkoutNote.textContent = error.message;
+      } finally {
+        checkoutConfirm.disabled = false;
+      }
+    });
+
+    reviewForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const payload = {
+        rating: Number(reviewForm.elements.rating.value),
+        comment: reviewForm.elements.comment.value,
+      };
+      try {
+        await api(`/api/games/${currentGame.id}/reviews`, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        reviewForm.reset();
+        reviewStatus.textContent = "Reseña guardada.";
+        await loadReviews(currentGame.id);
+      } catch (error) {
+        reviewStatus.textContent = error.message;
+      }
+    });
+
+    loginOpenButton.addEventListener("click", () => openAuthDialog("login"));
+    registerOpenButton.addEventListener("click", () => openAuthDialog("register"));
+    detailAuthOpenButton.addEventListener("click", () => openAuthDialog("login"));
+    document.querySelector("#auth-close").addEventListener("click", () => authDialog.close());
+    authSwitchButton.addEventListener("click", () => {
+      setAuthMode(authMode === "login" ? "register" : "login");
+      authPassword.focus();
+    });
+
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const username = authForm.elements.username.value.trim();
+      const password = authForm.elements.password.value;
+      if (authMode === "register" && password !== authPasswordConfirm.value) {
+        authStatus.textContent = "Las contraseñas no coinciden.";
+        return;
+      }
+
+      authSubmit.disabled = true;
+      authStatus.textContent = authMode === "register"
+        ? "Creando tu cuenta..."
+        : "Iniciando sesión...";
+      try {
+        const result = await api(
+          authMode === "register" ? "/api/auth/register" : "/api/auth/login",
+          {
+            method: "POST",
+            body: JSON.stringify({ username, password }),
+          },
+        );
+        currentUser = result.user;
+        csrfToken = result.csrfToken;
+        updateSessionControls();
+        authDialog.close();
+        authForm.reset();
+      } catch (error) {
+        authStatus.textContent = error.message;
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    logoutButton.addEventListener("click", async () => {
+      try {
+        const result = await api("/api/auth/logout", { method: "POST" });
+        csrfToken = result.csrfToken;
+        currentUser = null;
+        updateSessionControls();
+      } catch (error) {
+        sessionNote.textContent = error.message;
+      }
+    });
+
+    function updateGames() {
+      const query = normalize(search.value.trim());
+      let visible = 0;
+
+      for (const card of cards) {
+        const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+        const matchesQuery = card.dataset.title.includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      }
+
+      count.textContent = `${visible} ${visible === 1 ? "juego" : "juegos"}`;
+      empty.textContent = "No encontramos juegos con esa búsqueda.";
+      empty.style.display = visible === 0 ? "block" : "none";
+    }
+
+    for (const button of filters) {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        for (const filter of filters) {
+          filter.setAttribute("aria-pressed", String(filter === button));
+        }
+        updateGames();
+      });
+    }
+
+    search.addEventListener("input", updateGames);
+
+    async function loadGames() {
+      try {
+        const response = await fetch("/api/games");
+        if (!response.ok) {
+          const contentType = response.headers.get("content-type") || "";
+          const result = contentType.includes("application/json")
+            ? await response.json()
+            : {};
+          throw new Error(result.error || "No se pudieron cargar los juegos.");
+        }
+        const games = await response.json();
+        cards = games.map(createGameCard);
+        gamesContainer.replaceChildren(...cards, empty);
+        updateGames();
+        const selectedGameId = new URLSearchParams(location.search).get("game");
+        const selectedGame = games.find((game) => game.id === selectedGameId);
+        if (selectedGame) await openGame(selectedGame);
+      } catch (error) {
+        count.textContent = "";
+        empty.textContent = error instanceof TypeError
+          ? "No se pudo contactar con la aplicación. Iníciala con python app.py."
+          :           `${error.message} Verifica la conexión con Oracle.`;
+        empty.style.display = "block";
+      }
+    }
+
+    async function start() {
+      try {
+        await loadSession();
+      } catch (error) {
+        sessionNote.textContent = error.message;
+      }
+      await loadGames();
+    }
+
+    async function refreshVisibleGame() {
+      if (!currentGame || detailSection.hidden) return;
+      try {
+        const freshGame = await api(`/api/games/${currentGame.id}`);
+        currentGame = freshGame;
+        document.querySelector("#detail-price").textContent = formatPrice(freshGame.priceCents);
+      } catch (error) {
+        purchaseStatus.textContent = error.message;
+      }
+    }
+
+    window.addEventListener("focus", refreshVisibleGame);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshVisibleGame();
+    });
+    setInterval(refreshVisibleGame, 15000);
+
+    start();
+  </script>
+</body>
+</html>

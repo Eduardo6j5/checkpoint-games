@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <title>Administrar juegos — Checkpoint</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10120f;
+      --panel: #191c18;
+      --text: #f3f4ef;
+      --muted: #a7ada2;
+      --accent: #c8f169;
+      --line: #30362e;
+      --danger: #ff8a84;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 75% 4%, #29351e 0, transparent 32rem), var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.04em; }
+    .back { color: var(--accent); font-size: .9rem; }
+    main { padding: 46px 0 70px; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.06em; }
+    .intro { margin: 8px 0 28px; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(260px, .75fr) 1.25fr; align-items: start; gap: 20px; }
+    .panel { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .auth-panel { max-width: 420px; margin: 0 auto; }
+    .account-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; color: var(--muted); }
+    .permission-note { color: var(--muted); font-size: .9rem; }
+    h2 { margin: 0 0 16px; font-size: 1.2rem; }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    label { color: #d7dbd2; font-size: .88rem; font-weight: 650; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #111410;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 95px; resize: vertical; }
+    .form-actions, .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #242920;
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .primary { border-color: var(--accent); background: var(--accent); color: #14180d; font-weight: 750; }
+    .primary:hover { background: #d6f78e; }
+    .delete:hover { border-color: var(--danger); color: var(--danger); }
+    .status { min-height: 24px; margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+    .status.error { color: var(--danger); }
+    .game-list { display: grid; gap: 10px; }
+    .game-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; }
+    .icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: #252d1c; font-size: 1.4rem; }
+    .game-row h3 { margin: 0; font-size: 1rem; }
+    .game-row p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
+    .game-row p.video-state { color: var(--accent); }
+    .row-actions button { padding: 7px 10px; font-size: .82rem; }
+    .empty { color: var(--muted); }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .game-row { grid-template-columns: 42px 1fr; }
+      .row-actions { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">▶ checkpoint</a>
+      <a class="back" href="/">← Volver a la página</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Panel local</p>
+    <h1>Administrar videojuegos</h1>
+    <p class="intro">Los cambios se guardan en Oracle y se reflejan en la página principal.</p>
+
+    <section class="panel auth-panel" id="login-panel" aria-labelledby="login-title">
+      <h2 id="login-title">Iniciar sesión</h2>
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Usuario</label>
+          <input id="username" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="primary" type="submit">Entrar</button>
+        <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="account-bar">
+        <span id="account-info"></span>
+        <button id="logout-button" type="button">Cerrar sesión</button>
+      </div>
+      <p class="permission-note" id="permission-note" hidden>Tu cuenta puede consultar los juegos, pero no modificarlos.</p>
+      <div class="layout">
+      <section class="panel" id="editor-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Agregar un juego</h2>
+        <form id="game-form">
+          <div class="field">
+            <label for="title">Nombre</label>
+            <input id="title" name="title" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" maxlength="500" required></textarea>
+          </div>
+          <div class="field">
+            <label for="genre">Género</label>
+            <select id="genre" name="genre" required>
+              <option value="Aventura">Aventura</option>
+              <option value="Acción">Acción</option>
+              <option value="Estrategia">Estrategia</option>
+              <option value="Simulación">Simulación</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="platform">Plataformas</label>
+            <input id="platform" name="platform" maxlength="160" placeholder="PC · Consolas" required>
+          </div>
+          <div class="field">
+            <label for="price">Precio (MXN)</label>
+            <input id="price" name="price" type="number" min="0" max="1000000" step="0.01" value="0" required>
+          </div>
+          <div class="field">
+            <label for="icon">Ícono o emoji</label>
+            <input id="icon" name="icon" maxlength="16" value="🎮" required>
+          </div>
+          <div class="field">
+            <label for="videoUrl">Video relacionado (YouTube, opcional)</label>
+            <input id="videoUrl" name="videoUrl" type="url" maxlength="500" placeholder="https://youtu.be/XXXXXXXXXXX">
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="save-button" type="submit">Guardar juego</button>
+            <button id="cancel-button" type="button" hidden>Cancelar edición</button>
+          </div>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">Juegos de la tienda</h2>
+        <div class="game-list" id="game-list" aria-live="polite"></div>
+        <p class="status" id="list-status" role="status"></p>
+      </section>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Checkpoint · Administrador local</div></footer>
+
+  <script>
+    const form = document.querySelector("#game-form");
+    const loginForm = document.querySelector("#login-form");
+    const loginPanel = document.querySelector("#login-panel");
+    const dashboard = document.querySelector("#dashboard");
+    const editorPanel = document.querySelector("#editor-panel");
+    const accountInfo = document.querySelector("#account-info");
+    const permissionNote = document.querySelector("#permission-note");
+    const loginStatus = document.querySelector("#login-status");
+    const logoutButton = document.querySelector("#logout-button");
+    const list = document.querySelector("#game-list");
+    const formStatus = document.querySelector("#form-status");
+    const listStatus = document.querySelector("#list-status");
+    const saveButton = document.querySelector("#save-button");
+    const cancelButton = document.querySelector("#cancel-button");
+    const formTitle = document.querySelector("#form-title");
+    let csrfToken = "";
+    let editingId = null;
+    let currentUser = null;
+
+    async function api(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (options.method && options.method !== "GET") {
+        headers.set("Content-Type", "application/json");
+        headers.set("X-CSRF-Token", csrfToken);
+      }
+      const response = await fetch(url, { ...options, headers });
+      const contentType = response.headers.get("content-type") || "";
+      const result = contentType.includes("application/json") ? await response.json() : {};
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Inicia la aplicación con python app.py y abre http://127.0.0.1:5000/admin."
+        );
+      }
+      if (!contentType.includes("application/json")) {
+        throw new Error("El servidor devolvió una respuesta inesperada.");
+      }
+      return result;
+    }
+
+    function showStatus(element, message, isError = false) {
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+    }
+
+    function addText(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    function renderGames(games) {
+      list.replaceChildren();
+      if (games.length === 0) {
+        addText(list, "p", "empty", "Todavía no hay juegos guardados.");
+        return;
+      }
+
+      for (const game of games) {
+        const row = document.createElement("article");
+        row.className = "game-row";
+        addText(row, "span", "icon", game.icon).setAttribute("aria-hidden", "true");
+        const details = document.createElement("div");
+        addText(details, "h3", "", game.title);
+        addText(details, "p", "", `${game.genre} · ${game.platform}`);
+        addText(
+          details,
+          "p",
+          game.videoUrl ? "video-state" : "",
+          game.videoUrl ? "Video relacionado guardado" : "Sin video relacionado",
+        );
+        row.append(details);
+
+        if (currentUser.role === "admin") {
+          const actions = document.createElement("div");
+          actions.className = "row-actions";
+          const edit = addText(actions, "button", "", "Editar");
+          edit.type = "button";
+          edit.addEventListener("click", () => beginEdit(game));
+          const remove = addText(actions, "button", "delete", "Eliminar");
+          remove.type = "button";
+          remove.addEventListener("click", () => removeGame(game));
+          row.append(actions);
+        }
+        list.append(row);
+      }
+    }
+
+    async function loadGames() {
+      showStatus(listStatus, "Cargando juegos...");
+      try {
+        renderGames(await api("/api/games"));
+        showStatus(listStatus, "");
+      } catch (error) {
+        showStatus(listStatus, error.message, true);
+      }
+    }
+
+    function beginEdit(game) {
+      editingId = game.id;
+      for (const field of ["title", "description", "genre", "platform", "icon"]) {
+        form.elements[field].value = game[field];
+      }
+      form.elements.price.value = (game.priceCents / 100).toFixed(2);
+      form.elements.videoUrl.value = game.videoUrl || "";
+      formTitle.textContent = "Editar juego";
+      saveButton.textContent = "Guardar cambios";
+      cancelButton.hidden = false;
+      showStatus(formStatus, "");
+      document.querySelector("#title").focus();
+    }
+
+    function resetForm() {
+      form.reset();
+      editingId = null;
+      formTitle.textContent = "Agregar un juego";
+      saveButton.textContent = "Guardar juego";
+      cancelButton.hidden = true;
+    }
+
+    async function removeGame(game) {
+      if (!window.confirm(`¿Eliminar "${game.title}"?`)) return;
+      try {
+        await api(`/api/games/${game.id}`, { method: "DELETE" });
+        if (editingId === game.id) resetForm();
+        showStatus(listStatus, "Juego eliminado.");
+        await loadGames();
+      } catch (error) {
+        showStatus(listStatus, error.message, true);
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const game = Object.fromEntries(new FormData(form));
+      const isEditing = editingId !== null;
+      const url = isEditing ? `/api/games/${editingId}` : "/api/games";
+      try {
+        await api(url, {
+          method: isEditing ? "PUT" : "POST",
+          body: JSON.stringify(game),
+        });
+        resetForm();
+        showStatus(formStatus, isEditing ? "Cambios guardados." : "Juego agregado.");
+        await loadGames();
+      } catch (error) {
+        showStatus(formStatus, error.message, true);
+      }
+    });
+
+    cancelButton.addEventListener("click", resetForm);
+
+    async function showDashboard(user) {
+      if (user.role === "user") {
+        window.location.replace("/");
+        return;
+      }
+
+      currentUser = user;
+      loginPanel.hidden = true;
+      dashboard.hidden = false;
+      editorPanel.hidden = user.role !== "admin";
+      permissionNote.hidden = user.role === "admin";
+      accountInfo.textContent = `Sesión: ${user.username} · ${user.role === "admin" ? "Administrador" : "Usuario normal"}`;
+      await loadGames();
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const credentials = Object.fromEntries(new FormData(loginForm));
+      try {
+        const result = await api("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify(credentials),
+        });
+        csrfToken = result.csrfToken;
+        loginForm.reset();
+        showStatus(loginStatus, "");
+        await showDashboard(result.user);
+      } catch (error) {
+        showStatus(loginStatus, error.message, true);
+      }
+    });
+
+    logoutButton.addEventListener("click", async () => {
+      try {
+        const result = await api("/api/auth/logout", { method: "POST" });
+        csrfToken = result.csrfToken;
+        currentUser = null;
+        dashboard.hidden = true;
+        loginPanel.hidden = false;
+        list.replaceChildren();
+        resetForm();
+        showStatus(loginStatus, "Sesión cerrada.");
+      } catch (error) {
+        showStatus(listStatus, error.message, true);
+      }
+    });
+
+    async function start() {
+      try {
+        const sessionInfo = await api("/api/session");
+        csrfToken = sessionInfo.csrfToken;
+        if (sessionInfo.user) {
+          await showDashboard(sessionInfo.user);
+        }
+      } catch (error) {
+        showStatus(loginStatus, error.message, true);
+      }
+    }
+
+    start();
+  </script>
+</body>
+</html>
